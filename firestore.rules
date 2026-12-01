@@ -1,0 +1,59 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function blockedNicknameWords() {
+      return '.*(admin|administrator|assault|blood|fuck|kill|killer|murder|nazi|porn|rape|rapist|sex|sexy|shit|slut|suicide|terror|terrorist|violent|whore|bitch|arsehole|asshole|bastard|dickhead|douchebag|dumbass|faggot|nigger|wetback|blowjob|cumshot|handjob|molester|rimjob|운영자|관리자|강간|겁탈|고문|나치|따먹|살인|섹스|성교|성폭행|성희롱|야동|음란|자살|잔혹|테러|폭력|학살|협박|시발|씨발|병신|개새끼|좆|ㅅㅂ|ㅂㅅ|개자식|개시키|개쉐끼|미친년|미친놈|쌍년|쌍놈|썅년|씨팔|씨빨|시팔|씹새|씹년|씹창|지랄|엠창|호로새끼).*';
+    }
+
+    function allowedNicknameWords() {
+      return 'skill|wessex|essex|sussex|middlesex|unisex|sextet|sexton|sextant|grape|drape|scrape|trapeze|parapet|therapist|badminton|시발점|시발역|성교육|땅따먹기';
+    }
+
+    function isValidNickname(nickname) {
+      return nickname.matches('[가-힣a-zA-Z0-9 _-]{2,12}')
+        && !nickname.lower().replace('[ _-]', '').replace(allowedNicknameWords(), '|').matches(blockedNicknameWords());
+    }
+
+    function canWriteRanking(uid) {
+      return request.auth != null &&
+        request.auth.uid == uid &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.keys().hasOnly([
+          'uid',
+          'nickname',
+          'elapsedSeconds',
+          'updatedAt'
+        ]) &&
+        request.resource.data.nickname is string &&
+        request.resource.data.nickname.size() <= 12 &&
+        (
+          !('elapsedSeconds' in request.resource.data) ||
+          request.resource.data.elapsedSeconds is number
+        );
+    }
+
+    match /dailyRankings/{dateKey}/users/{uid} {
+      allow read: if true;
+      allow create: if canWriteRanking(uid) && isValidNickname(request.resource.data.nickname);
+      allow update: if canWriteRanking(uid) && (
+        request.resource.data.nickname == resource.data.get('nickname', null) ||
+        isValidNickname(request.resource.data.nickname)
+      );
+    }
+
+    match /activeSlackers/{uid} {
+      allow read: if true;
+      allow create, update: if request.auth != null &&
+        request.auth.uid == uid &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.keys().hasOnly([
+          'uid',
+          'nickname',
+          'activeUntil',
+          'updatedAt'
+        ]) &&
+        request.resource.data.activeUntil is number;
+    }
+  }
+}
