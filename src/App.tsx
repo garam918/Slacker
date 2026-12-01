@@ -7,6 +7,7 @@ import HistoryDashboard from './HistoryDashboard'
 import PriceCalculator from './PriceCalculator'
 import TimerPanel from './TimerPanel'
 import MyRanking from './MyRanking'
+import { MAX_NICKNAME_LENGTH, restoreNickname, validateNickname } from './nickname'
 import { archiveTracker } from './history'
 import './features.css'
 import { markActiveSlacker, markInactiveSlacker, subscribeToActiveSlackerCount } from './activity'
@@ -17,58 +18,6 @@ import { useDailyTracker } from './useDailyTracker'
 
 const SETTINGS_KEY = 'slacker.settings'
 const NICKNAME_KEY = 'slacker.nickname'
-const MAX_NICKNAME_LENGTH = 12
-const blockedNicknameWords = [
-  'admin',
-  'administrator',
-  'assault',
-  'blood',
-  'fuck',
-  'kill',
-  'killer',
-  'murder',
-  'nazi',
-  'porn',
-  'rape',
-  'rapist',
-  'sex',
-  'sexy',
-  'shit',
-  'slut',
-  'suicide',
-  'terror',
-  'terrorist',
-  'violent',
-  'whore',
-  'bitch',
-  '운영자',
-  '관리자',
-  '강간',
-  '겁탈',
-  '고문',
-  '나치',
-  '따먹',
-  '살인',
-  '섹스',
-  '성교',
-  '성폭행',
-  '성희롱',
-  '야동',
-  '음란',
-  '자살',
-  '잔혹',
-  '테러',
-  '폭력',
-  '학살',
-  '협박',
-  '시발',
-  '씨발',
-  '병신',
-  '개새끼',
-  '좆',
-  'ㅅㅂ',
-  'ㅂㅅ',
-]
 
 const defaultSettings: Settings = {
   salary: 3000000,
@@ -118,39 +67,9 @@ function formatDuration(totalSeconds: number) {
     .join(':')
 }
 
-function createAnonymousNickname() {
-  return `익명 루팡 ${Math.floor(1000 + Math.random() * 9000)}`
-}
-
-function validateNickname(value: string) {
-  const nickname = value.trim()
-  const normalizedNickname = nickname.toLowerCase().replace(/[\s_-]/g, '')
-
-  if (nickname.length < 2) {
-    return '닉네임은 2자 이상이어야 합니다.'
-  }
-
-  if (nickname.length > MAX_NICKNAME_LENGTH) {
-    return `닉네임은 ${MAX_NICKNAME_LENGTH}자 이하여야 합니다.`
-  }
-
-  if (!/^[가-힣a-zA-Z0-9 _-]+$/u.test(nickname)) {
-    return '닉네임에는 한글, 영문, 숫자, 공백, -, _만 사용할 수 있습니다.'
-  }
-
-  if (blockedNicknameWords.some((word) => normalizedNickname.includes(word))) {
-    return '사용할 수 없는 닉네임입니다.'
-  }
-
-  return ''
-}
-
 function App() {
   const [settings, setSettings] = useState<Settings>(() => readStorage(SETTINGS_KEY, defaultSettings))
-  const [nickname, setNickname] = useState(() => {
-    const saved = readStorage<string | null>(NICKNAME_KEY, null)
-    return typeof saved === 'string' && saved !== '[object Object]' ? saved : createAnonymousNickname()
-  })
+  const [nickname, setNickname] = useState(() => restoreNickname(readStorage<unknown>(NICKNAME_KEY, null)))
   const [uid, setUid] = useState<string | null>(null)
   const [authMessage, setAuthMessage] = useState(isFirebaseConfigured ? '익명 로그인 준비 중입니다.' : '')
   const [nicknameDraft, setNicknameDraft] = useState(nickname)
