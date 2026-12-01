@@ -4,6 +4,7 @@ import {
   type Unsubscribe,
 } from 'firebase/firestore'
 import { db } from './firebase'
+import { normalizeNickname, validateNickname } from './nickname'
 import { clampSeconds, getTodayKey, nextRankingTotal, type PendingRecord } from './session'
 
 export type RankingSort = 'amount' | 'time'
@@ -88,9 +89,14 @@ export async function saveRanking(input: PendingRecord & { uid: string }) {
     const snapshot = await transaction.get(rankingRef)
     const elapsedSeconds = nextRankingTotal(Number(snapshot.data()?.elapsedSeconds ?? 0), input.totalSeconds)
     if (snapshot.exists() && elapsedSeconds === snapshot.data().elapsedSeconds) return elapsedSeconds
+    const storedNickname = snapshot.data()?.nickname
+    const pendingNickname = normalizeNickname(input.nickname)
+    const nickname = typeof storedNickname === 'string' && storedNickname
+      ? storedNickname
+      : validateNickname(pendingNickname) ? '익명 루팡' : pendingNickname
     transaction.set(rankingRef, {
       uid: input.uid,
-      nickname: snapshot.data()?.nickname || input.nickname.trim().slice(0, 12) || '익명 루팡',
+      nickname,
       elapsedSeconds,
       earnedAmount: deleteField(), salary: deleteField(), workDays: deleteField(), workHours: deleteField(),
       updatedAt: serverTimestamp(),
