@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { runInNewContext } from 'node:vm'
 import { transpileModule, ModuleKind } from 'typescript'
+import * as nickname from '../src/nickname.ts'
 import * as session from '../src/session.ts'
 
 const source = transpileModule(readFileSync(new URL('../src/rankings.ts', import.meta.url), 'utf8'), {
@@ -31,6 +32,7 @@ function rankings(records, configured = true) {
     require: name => {
       if (name === 'firebase/firestore') return firestore
       if (name === './firebase') return { db: configured ? {} : null }
+      if (name === './nickname') return nickname
       if (name === './session') return session
       throw new Error(`Unexpected import: ${name}`)
     },
