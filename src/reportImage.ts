@@ -49,7 +49,7 @@ export async function createReportImage(records: HistoryRecord[], today: string,
   })
   text('일별 루팡 시간 · 한국 시간 기준', 64, 410, 21, 1072, '#5e655e')
   text('재미용 환산액이며 실제로 지급되거나 적립되는 금액이 아닙니다.', 64, 806, 21, 1072, '#5e655e')
-  text('너도 해보기 · slacker-nu.vercel.app', 64, 850, 23, 1072, '#397364')
+  text('너도 해보기 · wolru.vercel.app', 64, 850, 23, 1072, '#397364')
   return new Promise((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Image export failed')), 'image/png'))
 }
 
