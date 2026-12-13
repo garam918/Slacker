@@ -1,7 +1,7 @@
 import { formatShareDuration, formatWon } from './format'
 import { getTodayKey } from './session'
 
-export const SHARE_URL = 'https://slacker-nu.vercel.app/'
+export const SHARE_URL = 'https://wolru.vercel.app/'
 
 export function buildShareText(elapsedSeconds: number, earnedAmount: number, topPercent: number | null) {
   return [
@@ -50,7 +50,7 @@ export function downloadShareCard(elapsedSeconds: number, earnedAmount: number, 
   line(formatWon(earnedAmount), 280, 72, '#24221f')
   line(`${formatShareDuration(elapsedSeconds)} 월급 루팡 성공`, 356, 40, '#24221f')
   line(`닉네임: ${nickname}`, 424, 30, '#5e564e')
-  line('너도 해보기: slacker-nu.vercel.app', 482, 30, '#5e564e')
+  line('너도 해보기: wolru.vercel.app', 482, 30, '#5e564e')
   const link = document.createElement('a')
   link.href = canvas.toDataURL('image/png'); link.download = `wolumeter-${getTodayKey()}.png`; link.click()
   return true
