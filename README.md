@@ -3,7 +3,7 @@
 온라인 월급 루팡 시뮬레이터입니다. 월급, 월 근무일, 하루 근무시간을 입력하면 루팡 버튼을 누른 동안의 누적 시간과 금액을 실시간으로 계산합니다.
 
 ## 웹 사이트 주소
-- https://slacker-nu.vercel.app/
+- https://wolru.vercel.app/
 
 ## Stack
 
@@ -43,7 +43,7 @@ React와 TypeScript로 화면 상태와 계산 로직을 구성했고, Tailwind 
 
 기존 Firebase 프로젝트에 연결된 GA4 속성 `538955745`의 웹 스트림 `G-E0ZB5379NR`을 사용합니다. 공통 Google 태그 로더는 `public/analytics.js`에 있으며, 계산기와 모든 안내 HTML 페이지에 포함됩니다. 측정 ID는 공개 설정값이며 API 비밀키가 아닙니다.
 
-- `slacker-nu.vercel.app`에서만 수집하므로 localhost와 Vercel 미리보기는 운영 통계에 포함되지 않습니다. 운영 도메인을 변경할 때는 로더의 호스트 조건도 갱신합니다.
+- 운영 통계의 수집 주소는 `wolru.vercel.app`과 기존 `slacker-nu.vercel.app`입니다. 운영 도메인이 바뀌면 로더의 호스트 조건도 갱신합니다.
 - 기본 페이지 조회와 유입 경로에 더해 `timer_start`, `timer_pause`, `timer_finish`, `timer_reset`, `ranking_saved` 이벤트를 전송합니다. 사용자 지정 이벤트에는 추가 매개변수를 넣지 않으며 Firebase UID, 닉네임, 급여 및 목표 정보를 전송하지 않습니다.
 - `ranking_saved`는 클라이언트의 저장 완료 횟수입니다. 여러 번 저장하거나 멱등 저장을 다시 확인할 수 있으므로 Firestore의 새 문서 수와 같지 않습니다. 고유 사용자는 GA4 사용자 지표로 확인합니다.
 - Google 신호 데이터와 광고 개인 최적화 신호는 비활성화합니다. 쿠키와 분석 도구 사용은 개인정보처리방침에 안내합니다.
