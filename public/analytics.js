@@ -1,6 +1,7 @@
 (() => {
   // Keep local development and Vercel preview visits out of production reports.
-  if (window.location.hostname !== 'slacker-nu.vercel.app' || window.slackerAnalyticsInitialized) return
+  const productionHosts = ['wolru.vercel.app', 'slacker-nu.vercel.app']
+  if (!productionHosts.includes(window.location.hostname) || window.slackerAnalyticsInitialized) return
   window.slackerAnalyticsInitialized = true
 
   // Public measurement ID from this project's existing Firebase-linked GA4 stream.
