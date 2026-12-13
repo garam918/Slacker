@@ -19,7 +19,7 @@ function browser(hostname) {
 }
 
 test('production initializes one page-view configuration with advertising features disabled', () => {
-  const context = browser('slacker-nu.vercel.app')
+  const context = browser('wolru.vercel.app')
   runInNewContext(loader, context)
   runInNewContext(loader, context)
 
@@ -34,6 +34,12 @@ test('production initializes one page-view configuration with advertising featur
   assert.equal(commands[1][2].allow_google_signals, false)
   assert.equal(commands[1][2].allow_ad_personalization_signals, false)
   assert.equal('user_id' in commands[1][2], false)
+})
+
+test('the legacy production hostname still initializes analytics', () => {
+  const context = browser('slacker-nu.vercel.app')
+  runInNewContext(loader, context)
+  assert.equal(context.scripts.length, 1)
 })
 
 test('development and preview pages do not load Google or queue events', () => {
