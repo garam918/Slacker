@@ -232,7 +232,10 @@ function App() {
       <section className="mx-auto flex min-h-dvh w-full max-w-7xl flex-col px-5 py-6 sm:px-8 lg:px-10">
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ded5c8] pb-4">
           <div>
-            <p className="text-sm font-semibold text-[#8b5e3c]">월루미터 · Slacker</p>
+            <p className="flex items-center gap-2 text-sm font-semibold text-[#8b5e3c]">
+              <img src="/wolru-icon.png" alt="" width={24} height={24} className="rounded-md" />
+              월루미터
+            </p>
             <div className="relative mt-1 flex items-center gap-2">
               <h1 className="text-2xl font-bold tracking-normal sm:text-3xl">
                 월급 루팡 계산기
